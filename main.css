@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.8s ease;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #1f2833, #0b0c10);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 2px solid #00f2fe;
+    box-shadow: 0 0 20px #00f2fe, inset 0 0 15px rgba(0, 242, 254, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-front h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00f2fe;
+}
+
+.card-front p {
+    color: #66fcf1;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+button {
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    border: none;
+    padding: 15px 35px;
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00f2fe;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 900px;
+    padding: 40px 20px;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    color: #fff;
+    text-shadow: 0 0 15px #ff007f, 0 0 30px #ff007f;
+    animation: pulse 2s infinite alternate;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.image-section {
+    position: relative;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff007f, #00f2fe);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.5);
+}
+
+.image-section img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    border: 3px solid #0b0c10;
+}
+
+.wishes-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.wish-card {
+    background: rgba(31, 40, 51, 0.6);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid #00f2fe;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-5px);
+    border-left-color: #ff007f;
+    box-shadow: 0 5px 15px rgba(255, 0, 127, 0.2);
+}
+
+.wish-card h3 {
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.wish-card p {
+    line-height: 1.6;
+    color: #c5c6c7;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(197, 198, 199, 0.1);
+}
+
+footer p {
+    font-style: italic;
+    color: #66fcf1;
+    text-shadow: 0 0 5px rgba(102, 252, 241, 0.3);
+}
+
+.confetti-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 25px;
+    background: #ff007f;
+    top: -10%;
+    animation: drop 4s infinite linear;
+}
+
+.confetti:nth-child(2) {
+    left: 30%;
+    background: #00f2fe;
+    animation-delay: 1s;
+    animation-duration: 3.5s;
+}
+
+.confetti:nth-child(3) {
+    left: 50%;
+    background: #ffff00;
+    animation-delay: 2s;
+    animation-duration: 4.5s;
+}
+
+.confetti:nth-child(4) {
+    left: 70%;
+    background: #00ff00;
+    animation-delay: 0.5s;
+    animation-duration: 3s;
+}
+
+.confetti:nth-child(5) {
+    left: 90%;
+    background: #ff007f;
+    animation-delay: 1.5s;
+    animation-duration: 5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    from {
+        text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+    }
+
+    to {
+        text-shadow: 0 0 20px #00f2fe, 0 0 40px #00f2fe;
+    }
+}
+
+@keyframes drop {
+    0% {
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateX(50px) rotate(180deg);
+    }
+
+    100% {
+        top: 110%;
+        transform: translateX(-50px) rotate(360deg);
+    }
+}
